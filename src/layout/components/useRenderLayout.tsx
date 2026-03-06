@@ -285,10 +285,84 @@ export const useRenderLayout = () => {
     )
   }
 
+  const renderNewTopLeft = () => {
+    return (
+      <>
+        <div
+          class="relative flex items-center bg-[var(--top-header-bg-color)] layout-border__bottom w-full"
+          style="background-color: var(--top-header-bg-color);"
+        >
+          <ToolHeader class="flex-1 w-full"></ToolHeader>
+        </div>
+        <div
+          class={[
+            'absolute left-0 w-full flex',
+            'top-[calc(var(--top-tool-height)+20px)] h-[calc(100%-var(--top-tool-height)-30px)]'
+          ]}
+        >
+          <div
+            class={[
+              'absolute top-0 left-[10px] h-full',
+              { '!fixed z-3000': mobile.value }
+            ]}
+          >
+            <Menu class="relative !h-full"></Menu>
+          </div>
+          <div
+            class={[
+              `${prefixCls}-content`,
+              'absolute top-0 h-[100%]',
+              {
+                'w-[calc(100%-var(--left-menu-min-width)-10px)] left-[calc(var(--left-menu-min-width)+10px)]':
+                  collapse.value && !mobile.value,
+                'w-[calc(100%-var(--left-menu-max-width)-10px)] left-[calc(var(--left-menu-max-width)+10px)]':
+                  !collapse.value && !mobile.value,
+                'fixed !w-full !left-0': mobile.value
+              }
+            ]}
+            style="transition: all var(--transition-time-02); background-color: var(--app-content-bg-color);"
+          >
+            <ElScrollbar
+              v-loading={pageLoading.value}
+              viewStyle={{ height: '100%' }}
+              class={[
+                `${prefixCls}-content-scrollbar`,
+                {
+                  '!h-[calc(100%-var(--tags-view-height))] mt-[calc(var(--tags-view-height))]':
+                    fixedHeader.value && tagsView.value
+                }
+              ]}
+              style="height: 100%;"
+            >
+              {tagsView.value ? (
+                <TagsView
+                  class={[
+                    'layout-border__bottom absolute',
+                    {
+                      '!fixed top-0 left-0 z-10': fixedHeader.value,
+                      'w-[calc(100%-var(--left-menu-min-width)-10px)] !left-[calc(var(--left-menu-min-width)+10px)] mt-[var(--top-tool-height)]':
+                        collapse.value && fixedHeader.value,
+                      'w-[calc(100%-var(--left-menu-max-width)-10px)] !left-[calc(var(--left-menu-max-width)+10px)] mt-[var(--top-tool-height)]':
+                        !collapse.value && fixedHeader.value
+                    }
+                  ]}
+                  style="transition: width var(--transition-time-02), left var(--transition-time-02);"
+                ></TagsView>
+              ) : undefined}
+
+              <AppView></AppView>
+            </ElScrollbar>
+          </div>
+        </div>
+      </>
+    )
+  }
+
   return {
     renderClassic,
     renderTopLeft,
     renderTop,
-    renderCutMenu
+    renderCutMenu,
+    renderNewTopLeft
   }
 }

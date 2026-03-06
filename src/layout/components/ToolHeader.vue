@@ -1,5 +1,7 @@
 <script lang="tsx">
 import { defineComponent, computed } from 'vue'
+import { ElIcon } from 'element-plus'
+import { Sunny, Moon } from '@element-plus/icons-vue'
 import { Message } from '@/layout/components//Message'
 import { Collapse } from '@/layout/components/Collapse'
 import { UserInfo } from '@/layout/components/UserInfo'
@@ -7,6 +9,7 @@ import { Screenfull } from '@/layout/components/Screenfull'
 import { Breadcrumb } from '@/layout/components/Breadcrumb'
 import { SizeDropdown } from '@/layout/components/SizeDropdown'
 import { LocaleDropdown } from '@/layout/components/LocaleDropdown'
+import { Logo } from '@/layout/components/Logo'
 import RouterSearch from '@/components/RouterSearch/index.vue'
 import TenantVisit from '@/layout/components/TenantVisit/index.vue'
 import { useAppStore } from '@/store/modules/app'
@@ -19,34 +22,24 @@ const prefixCls = getPrefixCls('tool-header')
 
 const appStore = useAppStore()
 
-// 面包屑
 const breadcrumb = computed(() => appStore.getBreadcrumb)
-
-// 折叠图标
 const hamburger = computed(() => appStore.getHamburger)
-
-// 全屏图标
 const screenfull = computed(() => appStore.getScreenfull)
-
-// 搜索图片
 const search = computed(() => appStore.search)
-
-// 尺寸图标
 const size = computed(() => appStore.getSize)
-
-// 布局
 const layout = computed(() => appStore.getLayout)
-
-// 多语言图标
 const locale = computed(() => appStore.getLocale)
-
-// 消息图标
 const message = computed(() => appStore.getMessage)
+const logo = computed(() => appStore.getLogo)
+const lightTheme = computed(() => appStore.getLightTheme)
 
-// 租户切换权限
 const hasTenantVisitPermission = computed(
   () => import.meta.env.VITE_APP_TENANT_ENABLE === 'true' && checkPermi(['system:tenant:visit'])
 )
+
+const toggleTheme = () => {
+  appStore.setLightTheme(!lightTheme.value)
+}
 
 export default defineComponent({
   name: 'ToolHeader',
@@ -59,21 +52,31 @@ export default defineComponent({
           'h-[var(--top-tool-height)] relative px-[var(--top-tool-p-x)] flex items-center justify-between',
           'dark:bg-[var(--el-bg-color)]'
         ]}
+        style="background-color: var(--top-header-bg-color); color: var(--top-header-text-color);"
       >
-        {layout.value !== 'top' ? (
-          <div class="h-full flex items-center">
-            {hamburger.value && layout.value !== 'cutMenu' ? (
-              <Collapse class="custom-hover" color="var(--top-header-text-color)"></Collapse>
-            ) : undefined}
-            {breadcrumb.value ? <Breadcrumb class="lt-md:hidden"></Breadcrumb> : undefined}
-          </div>
-        ) : undefined}
+        <div class="h-full flex items-center">
+          {logo.value ? <Logo class="custom-hover"></Logo> : undefined}
+          {hamburger.value && layout.value !== 'cutMenu' ? (
+            <Collapse class="custom-hover" color="var(--top-header-text-color)"></Collapse>
+          ) : undefined}
+          {breadcrumb.value ? <Breadcrumb class="lt-md:hidden"></Breadcrumb> : undefined}
+        </div>
         <div class="h-full flex items-center">
           {hasTenantVisitPermission.value ? <TenantVisit /> : undefined}
+          {/* 主题切换按钮 */}
+          <div
+            class="theme-toggle-btn flex items-center justify-center w-[32px] h-[32px] rounded cursor-pointer hover:bg-[var(--top-header-hover-color)] transition-all mr-10px"
+            onClick={toggleTheme}
+            title={lightTheme.value ? '切换到深色主题' : '切换到浅色主题'}
+          >
+            <ElIcon size={18} color="var(--top-header-text-color)">
+              {lightTheme.value ? <Sunny /> : <Moon />}
+            </ElIcon>
+          </div>
           {screenfull.value ? (
             <Screenfull class="custom-hover" color="var(--top-header-text-color)"></Screenfull>
           ) : undefined}
-          {search.value ? <RouterSearch isModal={false} color="var(--top-header-text-color)"/> : undefined}
+          {search.value ? <RouterSearch isModal={false} color="var(--top-header-text-color)" /> : undefined}
           {size.value ? (
             <SizeDropdown class="custom-hover" color="var(--top-header-text-color)"></SizeDropdown>
           ) : undefined}

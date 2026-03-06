@@ -38,6 +38,7 @@ interface AppState {
   footer: boolean
   theme: ThemeTypes
   fixedMenu: boolean
+  lightTheme: boolean
 }
 
 export const useAppStore = defineStore('app', {
@@ -67,6 +68,7 @@ export const useAppStore = defineStore('app', {
       footer: true, // 显示页脚
       greyMode: false, // 是否开始灰色模式，用于特殊悼念日
       fixedMenu: wsCache.get('fixedMenu') || false, // 是否固定菜单
+      lightTheme: wsCache.get('lightTheme') || false, // 浅色主题（菜单和头部）
 
       layout: wsCache.get(CACHE_KEY.LAYOUT) || 'classic', // layout布局
       isDark: wsCache.get(CACHE_KEY.IS_DARK) || false, // 是否是暗黑模式
@@ -181,6 +183,9 @@ export const useAppStore = defineStore('app', {
     },
     getFooter(): boolean {
       return this.footer
+    },
+    getLightTheme(): boolean {
+      return this.lightTheme
     }
   },
   actions: {
@@ -308,10 +313,43 @@ export const useAppStore = defineStore('app', {
       for (const key in this.theme) {
         setCssVar(`--${humpToUnderline(key)}`, this.theme[key])
       }
+      this.applyThemeMode()
       this.setPrimaryLight()
     },
     setFooter(footer: boolean) {
       this.footer = footer
+    },
+    setLightTheme(lightTheme: boolean) {
+      this.lightTheme = lightTheme
+      wsCache.set('lightTheme', lightTheme)
+      this.applyThemeMode()
+    },
+    applyThemeMode() {
+      if (this.lightTheme) {
+        setCssVar('--left-menu-bg-color', '#FFFFFF')
+        setCssVar('--left-menu-bg-light-color', '#F5F7FA')
+        setCssVar('--left-menu-bg-active-color', 'var(--el-color-primary)')
+        setCssVar('--left-menu-collapse-bg-active-color', 'var(--el-color-primary)')
+        setCssVar('--left-menu-text-color', '#333333')
+        setCssVar('--left-menu-text-active-color', '#FFFFFF')
+        setCssVar('--logo-title-text-color', '#333333')
+        setCssVar('--top-header-bg-color', '#FFFFFF')
+        setCssVar('--top-header-text-color', '#333333')
+        setCssVar('--top-header-hover-color', '#f6f6f6')
+        document.body.classList.add('light-theme-menu')
+      } else {
+        setCssVar('--left-menu-bg-color', this.theme.leftMenuBgColor)
+        setCssVar('--left-menu-bg-light-color', this.theme.leftMenuBgLightColor)
+        setCssVar('--left-menu-bg-active-color', 'var(--el-color-primary)')
+        setCssVar('--left-menu-collapse-bg-active-color', 'var(--el-color-primary)')
+        setCssVar('--left-menu-text-color', this.theme.leftMenuTextColor)
+        setCssVar('--left-menu-text-active-color', this.theme.leftMenuTextActiveColor)
+        setCssVar('--logo-title-text-color', '#FFFFFF')
+        setCssVar('--top-header-bg-color', this.theme.leftMenuBgColor)
+        setCssVar('--top-header-text-color', '#FFFFFF')
+        setCssVar('--top-header-hover-color', this.theme.leftMenuBgLightColor)
+        document.body.classList.remove('light-theme-menu')
+      }
     }
   },
   persist: false

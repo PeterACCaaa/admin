@@ -35,3 +35,39 @@
     border-left-color: var(--el-color-primary);
   }
 }
+
+/* primary 按钮绿色主题 hover/active 样式 */
+.el-button {
+  &.el-button--primary {
+    &:hover {
+      background-color: #42CB82 !important;
+      border-color: #42CB82 !important;
+      color: #ffffff !important;
+    }
+    &:active {
+      background-color: #00B955 !important;
+      border-color: #00B955 !important;
+      color: #ffffff !important;
+    }
+    &.is-disabled,
+    &.is-disabled:hover,
+    &.is-disabled:active,
+    &[disabled],
+    &[disabled]:hover,
+    &[disabled]:active {
+      background-color: #00B955 !important;
+      border-color: #00B955 !important;
+      color: #ffffff !important;
+      opacity: 0.6 !important;
+      cursor: not-allowed !important;
+    }
+  }
+}
+
+/* 全局滚动条美化 */
+.el-scrollbar__thumb { background-color: #7a7a7a !important; border-radius: 8px !important; }
+.el-scrollbar__thumb:hover { background-color: #5e5e5e !important; }
+
+.el-overlay.is-message-box {
+  z-index: 99999 !important;
+}

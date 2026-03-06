@@ -103,6 +103,10 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
         color: var(--el-color-primary);
       }
     }
+
+    .#{$prefix-cls}__separator {
+      color: var(--top-header-text-color);
+    }
   }
 
   :deep(.#{$prefix-cls}__item):not(:last-child) {
@@ -119,10 +123,11 @@ $prefix-cls: #{$elNamespace}-breadcrumb;
     .#{$prefix-cls}__inner {
       display: flex;
       align-items: center;
-      color: var(--el-text-color-placeholder);
+      color: var(--top-header-text-color);
+      opacity: 0.6;
 
       &:hover {
-        color: var(--el-text-color-placeholder);
+        color: var(--top-header-text-color);
       }
     }
   }

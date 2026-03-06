@@ -49,6 +49,17 @@ const tagsViewIcon = computed(() => appStore.getTagsViewIcon)
 
 const isDark = computed(() => appStore.getIsDark)
 
+const collapse = computed(() => appStore.getCollapse)
+
+const tagsViewStyle = computed(() => {
+  const menuWidthVar = collapse.value ? 'var(--left-menu-min-width)' : 'var(--left-menu-max-width)'
+  return {
+    margin: '71px 0 0 20px',
+    width: `calc(100% - ${menuWidthVar} - 50px)`,
+    transition: 'width var(--transition-time-02)'
+  }
+})
+
 // 初始化tag
 const initTags = () => {
   affixTagArr.value = filterAffixTags(unref(routers))
@@ -282,7 +293,8 @@ watch(
   <div
     :id="prefixCls"
     :class="prefixCls"
-    class="relative w-full flex bg-[#fff] dark:bg-[var(--el-bg-color)]"
+    class="relative w-full flex bg-[#fff] dark:bg-[var(--el-bg-color)] rounded-lg overflow-hidden"
+    :style="tagsViewStyle"
   >
     <span
       :class="tagsViewImmerse ? '' : `${prefixCls}__tool ${prefixCls}__tool--first`"
@@ -536,15 +548,19 @@ $prefix-cls: #{$namespace}-tags-view;
 
   &__item {
     position: relative;
-    top: 3px;
-    height: calc(100% - 6px);
+    top: 8px;
+    height: calc(100% - 16px);
     padding-right: 15px;
-    margin-left: 4px;
+    margin-left: 6px;
     font-size: 12px;
     cursor: pointer;
     border: 1px solid #d9d9d9;
-    border-radius: 2px;
+    border-radius: 4px;
     box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
 
     &--close {
       position: absolute;
