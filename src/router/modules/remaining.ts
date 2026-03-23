@@ -651,6 +651,29 @@ const remainingRouter: AppRouteRecordRaw[] = [
   //     }
   //   ]
   // }
+  // 问诊模块
+  {
+    path: '/inquiry/doctor',
+    component: Layout,
+    name: 'InquiryDoctor',
+    meta: {
+      hidden: true
+    },
+    children: [
+      {
+        path: 'home',
+        component: () => import('@/views/inquiry/inquiryDoctor/home/index.vue'),
+        name: 'InquiryDoctorHome',
+        meta: {
+          title: '问诊医生',
+          icon: 'ep:stethoscope',
+          noCache: false,
+          hidden: true,
+          activeMenu: '/inquiry/doctor'
+        }
+      }
+    ]
+  }
 ]
 
 export default remainingRouter

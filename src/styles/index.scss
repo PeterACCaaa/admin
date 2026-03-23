@@ -71,3 +71,130 @@
 .el-overlay.is-message-box {
   z-index: 99999 !important;
 }
+
+/* 退出登录对话框（与 saas-inquiry-admin Header 一致：纵向居中、固定图标尺寸） */
+.premium-logout-modal {
+  border-radius: 20px !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.15) !important;
+  background: #ffffff !important;
+  width: 360px !important;
+  max-width: 90vw !important;
+  overflow: hidden;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  .el-message-box__header {
+    display: none !important;
+  }
+
+  .el-message-box__content {
+    padding: 32px 24px 24px !important;
+    text-align: center !important;
+
+    .logout-content-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+
+      .logout-icon {
+        flex-shrink: 0;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(0, 185, 85, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+        overflow: hidden;
+
+        svg {
+          display: block;
+          width: 32px !important;
+          height: 32px !important;
+          max-width: 32px !important;
+          max-height: 32px !important;
+          flex-shrink: 0;
+          transition: transform 0.3s ease;
+        }
+      }
+
+      .text-group {
+        width: 100%;
+
+        .logout-title {
+          font-size: 20px;
+          font-weight: 700;
+          color: #111827;
+          margin-bottom: 8px;
+          letter-spacing: -0.02em;
+        }
+
+        .logout-desc {
+          font-size: 14px;
+          color: #6b7280;
+          line-height: 1.5;
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+
+  .el-message-box__btns {
+    display: flex !important;
+    padding: 0 24px 32px !important;
+    gap: 12px !important;
+    justify-content: center !important;
+    margin-top: 0 !important;
+
+    .el-button {
+      flex: 1 !important;
+      margin: 0 !important;
+      height: 44px !important;
+      border-radius: 10px !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      border: 1px solid transparent !important;
+    }
+
+    .premium-confirm-btn {
+      background: #00b955 !important;
+      color: white !important;
+      box-shadow: 0 4px 12px rgba(0, 185, 85, 0.25) !important;
+
+      &:hover {
+        background: #00a34b !important;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0, 185, 85, 0.3) !important;
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: none !important;
+      }
+    }
+
+    .premium-cancel-btn {
+      background: #ffffff !important;
+      color: #374151 !important;
+      border: 1px solid #e5e7eb !important;
+
+      &:hover {
+        background: #f9fafb !important;
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+      }
+    }
+  }
+}

@@ -167,6 +167,16 @@ $prefix-cls: #{$namespace}-menu;
       position: relative;
     }
 
+    /* 竖向展开：选中背景不贴边，带圆角 */
+    &.#{$elNamespace}-menu--vertical:not(.#{$elNamespace}-menu--collapse)
+      .#{$elNamespace}-menu-item.is-active {
+      margin-left: var(--left-menu-item-active-margin-x);
+      margin-right: var(--left-menu-item-active-margin-x);
+      width: calc(100% - 2 * var(--left-menu-item-active-margin-x));
+      border-radius: var(--left-menu-item-active-border-radius);
+      box-sizing: border-box;
+    }
+
     .#{$elNamespace}-menu {
       .#{$elNamespace}-sub-menu__title,
       .#{$elNamespace}-menu-item:not(.is-active) {
@@ -250,6 +260,14 @@ $menu-cls: #{$namespace}-menu;
       color: var(--left-menu-text-active-color) !important;
       background-color: var(--left-menu-bg-light-color) !important;
     }
+  }
+
+  .el-menu--vertical:not(.el-menu--collapse) .el-menu-item.is-active {
+    margin-left: var(--left-menu-item-active-margin-x);
+    margin-right: var(--left-menu-item-active-margin-x);
+    width: calc(100% - 2 * var(--left-menu-item-active-margin-x));
+    border-radius: var(--left-menu-item-active-border-radius);
+    box-sizing: border-box;
   }
 
   .el-menu-item.is-active {
