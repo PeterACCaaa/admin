@@ -14,7 +14,7 @@
               {{ underlineToHump(appStore.getTitle) }}
             </h1>
             <p class="brand-desc">
-              {{ t('login.welcome') }}<br />{{ t('login.message') }}
+              为药店提供专业问诊与审方 SaaS平台，<br />让电子处方与合规经营更简单
             </p>
           </div>
           <img class="brand-img" alt="" src="@/assets/svgs/login-box-bg.svg" />
@@ -25,7 +25,7 @@
       <div class="login-card" :class="{ 'is-shaking': isShaking }">
         <div class="card-header">
           <h2>{{ t('login.welcome') }}</h2>
-          <p>{{ t('login.message') }}</p>
+          <p>登录您的全科诊所系统账户，开启您的健康之旅</p>
         </div>
 
         <!-- Tab 切换 -->
@@ -86,7 +86,7 @@
             <!-- 手机登录占位：切换到 mobile 时保持结构 -->
             <div class="fields-panel" :class="{ visible: loginMethod === 'mobile' }">
               <div class="field">
-                <label>{{ t('login.mobilePhone') || '手机号' }}</label>
+                <label>手机号</label>
                 <el-form-item prop="mobile">
                   <el-input v-model="loginForm.mobile" placeholder="请输入手机号">
                     <template #prefix><el-icon><Iphone /></el-icon></template>
@@ -94,7 +94,7 @@
                 </el-form-item>
               </div>
               <div class="field">
-                <label>{{ t('login.smsCode') || '验证码' }}</label>
+                <label>验证码</label>
                 <el-form-item prop="smsCode">
                   <div class="code-row">
                     <el-input v-model="loginForm.smsCode" placeholder="请输入验证码" maxlength="6">
